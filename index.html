@@ -108,6 +108,15 @@ img[data-soba]{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-
 #oblak{position:fixed;pointer-events:none;z-index:31;display:none;background:#fff;border:3px solid var(--pl);border-radius:16px;padding:6px 12px;text-align:center;box-shadow:0 4px 12px #0003;transform:translate(-50%,-120%);white-space:nowrap}
 #oblak b{display:block;font-size:1.5rem;color:var(--tamna);font-weight:900;line-height:1.1}
 #oblak span{font-size:.95rem;color:#6b5a48;font-weight:700}
+#greska{position:fixed;inset:0;background:#1d2b4a99;z-index:40;display:none;align-items:center;justify-content:center;padding:14px}
+#greska.akt{display:flex}
+#greska .oblak2{background:#fff;border:5px solid var(--crv);border-radius:34px;padding:16px 16px 14px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 10px 0 #0003,0 0 0 8px #fff8;animation:iskoci .25s ease-out;text-align:center;font-size:1.1rem;font-weight:800;color:#9b2222;line-height:1.35}
+@keyframes iskoci{from{transform:scale(.7);opacity:0}}
+#greska .glava{font-size:2.6rem;line-height:1}
+#greska .tacna{background:#dcf7e6;border-radius:18px;padding:10px;margin:10px 0;color:#1c6b3c;font-size:1.35rem;font-weight:900}
+#greska .tacna .sr{font-size:.75em}
+#greska .objasni{background:#fff7e0}
+#greska .vel{font-size:1.25rem}
 .konfete{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .konfete i{position:absolute;top:-20px;width:12px;height:16px;animation:pad 1.6s linear forwards}
 @keyframes pad{to{transform:translateY(105vh) rotate(540deg)}}
@@ -195,13 +204,14 @@ img[data-soba]{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-
 
 </main>
 <div class="konfete" id="konfete"></div>
+<div id="greska"><div class="oblak2" id="greska-sad"></div></div>
 <div id="okvir"></div><div id="oblak"></div>
 <script src="sobe.js"></script>
 <script src="predmeti.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const ist=[];let tren="e-pocetna";
-function idi(id,bez){if(!bez&&tren!==id)ist.push(tren);document.querySelectorAll(".ekran").forEach(e=>e.classList.toggle("akt",e.id===id));tren=id;$("nazad").style.visibility=ist.length?"visible":"hidden";scrollTo(0,0);stani();}
+function idi(id,bez){zatvoriOblak();if(!bez&&tren!==id)ist.push(tren);document.querySelectorAll(".ekran").forEach(e=>e.classList.toggle("akt",e.id===id));tren=id;$("nazad").style.visibility=ist.length?"visible":"hidden";scrollTo(0,0);stani();}
 function nazad(){if(ist.length){const p=ist.pop();idi(p,true);}}
 function pocetna(){ist.length=0;idi("e-pocetna",true);}
 const mesaj=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -346,7 +356,7 @@ function vrati(n){const q=T.pit[T.i];if($("dalje").style.display!=="none")return
 function vratiSve(){const q=T.pit[T.i];if($("dalje").style.display!=="none")return;q.sl=[];document.querySelectorAll(".pl.upotr").forEach(e=>e.classList.remove("upotr"));crtajSlozeno();}
 function crtajSlozeno(){const q=T.pit[T.i];$("slozeno").innerHTML=q.sl.map((k,n)=>`<button class="pl" onclick="vrati(${n})">${q.reci[k]}</button>`).join("");}
 function konfete(){const k=$("konfete");k.innerHTML="";const b=["#ffd54a","#3d7be0","#ef5b5b","#3cb371","#9b6bd6"];for(let i=0;i<40;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=b[i%5];e.style.animationDelay=Math.random()*.6+"s";k.appendChild(e);}setTimeout(()=>k.innerHTML="",2600);}
-function odg(btn,ok,izabrano){const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg");
+function odg(btn,ok,izabrano){T.izab=izabrano;const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg");
  if(btn&&btn.disabled)return;
  if(ok){
   if(btn)btn.classList.add("tacno");
@@ -381,8 +391,18 @@ function odg(btn,ok,izabrano){const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg")
   o.innerHTML=h+`<div style="background:#fff;border-radius:12px;padding:8px;margin-top:8px;color:#1c6b3c">✅ Тачно је: ${obojeno(r.en)} <button class="zvuk mali" onclick="pusti('s_${SOBE[q.si].id}_${q.ri}')">🔊</button><span class="sr">${r.sr}</span></div>${q.v==="tacno"?tacnoObj(q,r):q.v==="dopuni"?dopuniObj(r,izabrano):`<div class="objasni">❓ Зашто? ${zasto(r)}${q.v==="prevod"||q.v==="slusaj"?"<br>👆 Испод сваког одговора пише шта значи.":""}</div>`}`;
   pusti("opet",()=>pusti(`s_${SOBE[q.si].id}_${q.ri}`));
   $("dalje").style.display="inline-block";
+  pokaziOblak(h,r,q);
  }}
-function sledece(){T.i++;if(T.i<T.pit.length)pitanje();else kraj();}
+function pokaziOblak(h,r,q){const id=`s_${SOBE[q.si].id}_${q.ri}`;
+ const obj=q.v==="tacno"?tacnoObj(q,r):q.v==="dopuni"?dopuniObj(r,T.izab):`<div class="objasni">❓ Зашто? ${zasto(r)}</div>`;
+ $("greska-sad").innerHTML=`<div class="glava">🙈</div><div>${h.replace("🙈 ","")}</div>
+ <div class="tacna">✅ Тачно је:<br>${obojeno(r.en)}<span class="sr">${r.sr}</span></div>
+ <div class="red" style="margin:0 0 6px"><button class="vel zel" onclick="pusti('${id}')">🔊 Чуј тачну реченицу</button></div>
+ ${obj}
+ <div class="red"><button class="vel siva" onclick="zatvoriOblak()">👀 Погледај слику</button><button class="vel" onclick="zatvoriOblak();sledece()">Даље ➡</button></div>`;
+ $("greska").classList.add("akt");}
+function zatvoriOblak(){$("greska").classList.remove("akt");}
+function sledece(){zatvoriOblak();T.i++;if(T.i<T.pit.length)pitanje();else kraj();}
 function kraj(){const n=T.pit.length,p=T.poeni,pr=p/n;
  const oc=pr>=.9?5:pr>=.75?4:pr>=.6?3:pr>=.45?2:1;
  if(T.ocena&&T.kljuc){const R=JSON.parse(localStorage.getItem("ti_rez")||"{}");R[T.kljuc]=Math.max(R[T.kljuc]||0,oc);localStorage.setItem("ti_rez",JSON.stringify(R));crtajSobe();}
