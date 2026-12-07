@@ -70,7 +70,10 @@ table.pred td:first-child{font-weight:900;color:var(--tamna)}
 /* test */
 .napredak{height:14px;background:#fff;border-radius:8px;overflow:hidden;border:2px solid var(--pl);margin-bottom:8px}
 .napredak div{height:100%;background:var(--zuta);width:0;transition:width .3s}
-.info{display:flex;justify-content:space-between;font-weight:900;color:var(--tamna);margin-bottom:6px}
+.info{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--tamna);margin:-12px -12px 6px;padding:8px 12px;min-height:58px;position:sticky;top:56px;z-index:4;background:#dce9ff;box-shadow:0 2px 6px #0001}
+.desno{display:flex;align-items:center;gap:10px}
+.dalje-gore{padding:9px 16px;font-size:1.1rem;animation:skok 1s ease-in-out infinite}
+@keyframes skok{50%{transform:scale(1.07)}}
 .qslika{display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:16px;background:#fff;border:3px solid #e8dcc4}
 .pitanje{text-align:center;font-size:1.45rem;font-weight:900;color:var(--tamna);line-height:1.25;margin:10px 0 4px}
 .pitanje .sr{font-size:1rem}
@@ -82,6 +85,10 @@ table.pred td:first-child{font-weight:900;color:var(--tamna)}
 .izbor.tacno{border-color:var(--zel);background:#dcf7e6}
 .izbor.netacno{border-color:var(--crv);background:#fde2e2}
 .izbor:disabled{cursor:default}
+.izbor .zn{display:block;font-size:.72em;color:#6b5a48;font-weight:700;margin-top:3px}
+.izbor .obj{display:none;font-size:.68em;font-weight:700;margin-top:5px;padding-top:5px;border-top:2px dashed #0002;color:#5a4a3a;line-height:1.3}
+.izbori.gotovo .obj{display:block}
+.objasni{background:#fff;border-radius:12px;padding:8px 10px;margin-top:8px;text-align:left;color:#3a3a3a;font-weight:700;font-size:.98rem;line-height:1.4}
 .slozeno{min-height:58px;background:#fff;border:3px dashed var(--pl);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
 .plocice{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .pl{background:#fff;border:3px solid #b9cff5;border-radius:12px;padding:8px 12px;font-size:1.2rem;font-weight:900;color:#2d3a3a;box-shadow:0 3px 0 #b9cff5}
@@ -156,7 +163,7 @@ table.pred td:first-child{font-weight:900;color:var(--tamna)}
 
 <!-- TEST / VEŽBA -->
 <section class="ekran" id="e-test">
-  <div class="info"><span id="t-naslov"></span><span id="t-broj"></span></div>
+  <div class="info"><span id="t-naslov"></span><span class="desno"><span id="t-broj"></span><button class="vel dalje-gore" id="dalje" style="display:none" onclick="sledece()">Даље ➡</button></span></div>
   <div class="napredak"><div id="t-traka"></div></div>
   <div class="kartica" id="t-kartica"></div>
 </section>
@@ -208,6 +215,12 @@ function zasto(r){const t=tip(r.en),n=prviImenica(r.en);
  if(t==="are")return `„${n}“ – има ИХ ВИШЕ (множина) → <b class="are">There are</b>.`;
  if(t==="isnt")return `На слици НЕМА – „${n}“ (једна ствар) → <b class="isnt">There isn't</b> a…`;
  return `На слици НЕМА – „${n}“ (множина) → <b class="arent">There aren't</b> any…`;}
+
+const ZNACI={is:"има (једна ствар)",are:"има (више ствари)",isnt:"нема (једна ствар)",arent:"нема (више ствари)"};
+function losaForma(t){return {is:"Погрешно! „are“ иде само кад има ВИШЕ ствари, а овде је ЈЕДНА.",are:"Погрешно! „is“ иде за ЈЕДНУ ствар, а овде их има ВИШЕ.",isnt:"Погрешно! „aren't“ иде за више ствари, а овде је „a …“ (једна) → isn't.",arent:"Погрешно! „isn't“ иде за једну ствар, а овде је „any …“ (више) → aren't."}[t];}
+function tacnoObj(q,r,okDete){const rec=q.laz?r.f:r.en,zn=q.laz?r.fs:r.sr;
+ return `<div class="objasni">📖 Реченица <i>${rec}</i> значи: <b>„${zn}“</b><br>🖼️ На слици: <b>${r.sr}</b><br>${q.laz?"➡️ То се НЕ слаже са сликом, зато је <b style='color:#c62828'>НЕТАЧНО ❌</b>.":"➡️ То се слаже са сликом, зато је <b style='color:#1c6b3c'>ТАЧНО ✅</b>."}</div>`;}
+function dopuniObj(r,izab){const t=tip(r.en);return `<div class="objasni">${izab&&izab!==t?`❌ „There ${({is:"is",are:"are",isnt:"isn't",arent:"aren't"})[izab]}“ значи <b>${ZNACI[izab]}</b> – то не одговара.<br>`:""}✅ „<b class="${t}">${PRE[t]}</b>“ значи <b>${ZNACI[t]}</b>.<br>📖 ${obojeno(r.en)} = <b>„${r.sr}“</b><br>❓ ${zasto(r)}</div>`;}
 
 /* ---- LEKCIJA ---- */
 const LEK=[
@@ -295,7 +308,7 @@ function pitanje(){const q=T.pit[T.i],s=SOBE[q.si],r=s.r[q.ri],t=tip(r.en);T.prv
  const sl=`<img class="qslika" src="slike/${s.id}.jpg" alt="">`;let h="";
  if(q.v==="dopuni"){
   h=sl+`<div class="uputstvo">Погледај слику и допуни реченицу</div><div class="pitanje">There <span class="praz" id="praz">____</span> ${ostatak(r.en)}<span class="sr">${r.sr}</span></div>
-  <div class="izbori">${[["is","is"],["are","are"],["isn't","isnt"],["aren't","arent"]].map(([o,k])=>`<button class="izbor" onclick="odg(this,${k===t},this.textContent)">${o}</button>`).join("")}</div>`;
+  <div class="izbori">${[["is","is"],["are","are"],["isn't","isnt"],["aren't","arent"]].map(([o,k])=>`<button class="izbor" data-o="${k}" onclick="odg(this,${k===t},'${k}')">${o}<span class="zn">${ZNACI[k]}</span></button>`).join("")}</div>`;
  }else if(q.v==="tacno"){
   q.laz=q.laz??Math.random()<.5;const rec=q.laz?r.f:r.en;q.tekst=rec;
   h=sl+`<div class="uputstvo">Да ли је ово ТАЧНО за слику? 🔊</div><div class="pitanje">${rec} <button class="zvuk mali" onclick="pusti('${q.laz?"f":"s"}_${s.id}_${q.ri}')">🔊</button></div>
@@ -309,15 +322,17 @@ function pitanje(){const q=T.pit[T.i],s=SOBE[q.si],r=s.r[q.ri],t=tip(r.en);T.prv
  }else if(q.v==="prevod"){
   const druge=mesaj(s.r.filter((_,j)=>j!==q.ri)).slice(0,1).map(x=>x.en);
   const krivaForma=(t==="is"?"There are ":t==="are"?"There is ":t==="isnt"?"There aren't ":"There isn't ")+ostatak(r.en);
-  q.opc=q.opc||mesaj([[r.en,1],[krivaForma,0],[r.f,0],...druge.map(d=>[d,0])]);
-  h=`<div class="uputstvo">Који је превод тачан? 🇷🇸 → 🇬🇧</div><div class="pitanje">${r.sr}</div><div class="izbori jedan">${q.opc.map(([o,ok])=>`<button class="izbor" onclick="odg(this,${!!ok})">${o}</button>`).join("")}</div>`;
+  const dr=s.r.find(x=>x.en===druge[0]);
+  q.opc=q.opc||mesaj([[r.en,1,"✅ "+r.sr],[krivaForma,0,"❌ "+losaForma(t)],[r.f,0,`❌ „${r.fs}“ – то НИЈЕ оно што пише горе.`],[dr.en,0,`❌ „${dr.sr}“ – то је друга реченица.`]]);
+  h=`<div class="uputstvo">Који је превод тачан? 🇷🇸 → 🇬🇧</div><div class="pitanje">${r.sr}</div><div class="izbori jedan">${q.opc.map(([o,ok,ob])=>`<button class="izbor" data-en="${o}" onclick="odg(this,${!!ok})">${o}<span class="obj">${ob}</span></button>`).join("")}</div>`;
  }else{ // slusaj
-  q.opc=q.opc||mesaj([r.en,r.f,...mesaj(s.r.filter((_,j)=>j!==q.ri)).slice(0,1).map(x=>x.en)]);
+  const dr=mesaj(s.r.filter((_,j)=>j!==q.ri))[0];
+  q.opc=q.opc||mesaj([[r.en,"✅ Ово се чуло: „"+r.sr+"“"],[r.f,`❌ „${r.fs}“ – то се није чуло.`],[dr.en,`❌ „${dr.sr}“ – то се није чуло.`]]);
   h=sl+`<div class="uputstvo">Слушај и изабери реченицу коју чујеш 👂</div><div class="red" style="margin:0"><button class="zvuk" style="width:64px;height:64px;font-size:2rem" onclick="pusti('s_${s.id}_${q.ri}')">🔊</button></div>
-  <div class="izbori jedan">${q.opc.map(o=>`<button class="izbor" onclick="odg(this,${o===r.en})">${o}</button>`).join("")}</div>`;
+  <div class="izbori jedan">${q.opc.map(([o,ob])=>`<button class="izbor" data-en="${o}" onclick="odg(this,${o===r.en})">${o}<span class="obj">${ob}</span></button>`).join("")}</div>`;
   setTimeout(()=>pusti(`s_${s.id}_${q.ri}`),300);
  }
- $("t-kartica").innerHTML=h+`<div class="odgovor" id="odg"></div><div class="red" id="dalje" style="display:none"><button class="vel" onclick="sledece()">Даље ➡</button></div>`;}
+ $("t-kartica").innerHTML=h+`<div class="odgovor" id="odg"></div>`;$("dalje").style.display="none";}
 function uzmi(k){const q=T.pit[T.i];q.sl.push(k);$("pl"+k).classList.add("upotr");crtajSlozeno();
  if(q.sl.length===q.reci.length){const s=q.sl.map(x=>q.reci[x]).join(" ");odg(null,s===SOBE[q.si].r[q.ri].en);}}
 function vrati(n){const q=T.pit[T.i];if($("dalje").style.display!=="none")return;const k=q.sl.splice(n,1)[0];$("pl"+k).classList.remove("upotr");crtajSlozeno();}
@@ -330,20 +345,25 @@ function odg(btn,ok,izabrano){const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg")
   if(btn)btn.classList.add("tacno");
   document.querySelectorAll(".izbor").forEach(b=>b.disabled=true);
   if(T.prvi)T.poeni++;
-  if(q.v==="dopuni"){$("praz").textContent=izabrano;}
-  o.className="odgovor da";o.innerHTML=`🎉 Bravo! ${obojeno(r.en)}<span class="zas">${r.sr}<br>${zasto(r)}</span>`;
+  if(q.v==="dopuni"){$("praz").textContent=({is:"is",are:"are",isnt:"isn't",arent:"aren't"})[izabrano];}
+  document.querySelectorAll(".izbori").forEach(x=>x.classList.add("gotovo"));
+  o.className="odgovor da";
+  if(q.v==="tacno")o.innerHTML=`🎉 Bravo!`+tacnoObj(q,r);
+  else if(q.v==="dopuni")o.innerHTML=`🎉 Bravo!`+dopuniObj(r,izabrano);
+  else o.innerHTML=`🎉 Bravo! ${obojeno(r.en)}<div class="objasni">📖 Значи: <b>„${r.sr}“</b><br>❓ ${zasto(r)}</div>`;
   pusti("bravo"+(1+Math.random()*5|0),()=>{if(q.v!=="slusaj")pusti(`s_${SOBE[q.si].id}_${q.ri}`);});
-  if(T.prvi)konfete();$("dalje").style.display="flex";
+  if(T.prvi)konfete();$("dalje").style.display="inline-block";
  }else{
   if(T.prvi)T.greske.push(r);T.prvi=false;
   if(btn)btn.classList.add("netacno");
   const t=tip(r.en),FORMA={is:"is",are:"are",isnt:"isn't",arent:"aren't"};
   // oboji tačan odgovor zeleno i zaključaj
   document.querySelectorAll(".izbor").forEach(b=>{b.disabled=true;const x=b.textContent.trim();
-   if((q.v==="dopuni"&&x===FORMA[t])||((q.v==="prevod"||q.v==="slusaj")&&x===r.en))b.classList.add("tacno");});
+   if((q.v==="dopuni"&&b.dataset.o===t)||((q.v==="prevod"||q.v==="slusaj")&&b.dataset.en===r.en))b.classList.add("tacno");});
+  document.querySelectorAll(".izbori").forEach(x=>x.classList.add("gotovo"));
   let h="🙈 Ништа зато, учимо! ";
   if(q.v==="dopuni"){$("praz").textContent=FORMA[t];
-   h+=`Изабрао/ла си „<b>${izabrano}</b>“, а тачно је „<b class="${t}">${FORMA[t]}</b>“.`;}
+   h+=`Изабрао/ла си „<b>${FORMA[izabrano]}</b>“, а тачно је „<b class="${t}">${FORMA[t]}</b>“.`;}
   else if(q.v==="tacno"){
    if(q.laz){h+=`Ова реченица је <b>НЕТАЧНА</b> ❌ – погледај слику!`;document.querySelectorAll(".izbor")[1].classList.add("tacno");}
    else{h+=`Ова реченица је <b>ТАЧНА</b> ✅ – погледај слику, то стварно постоји!`;document.querySelectorAll(".izbor")[0].classList.add("tacno");}}
@@ -351,9 +371,9 @@ function odg(btn,ok,izabrano){const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg")
   else if(q.v==="prevod")h+=`То није добар превод.`;
   else h+=`Чуо/ла си другу реченицу.`;
   o.className="odgovor ne";
-  o.innerHTML=h+`<div style="background:#fff;border-radius:12px;padding:8px;margin-top:8px;color:#1c6b3c">✅ Тачно је: ${obojeno(r.en)} <button class="zvuk mali" onclick="pusti('s_${SOBE[q.si].id}_${q.ri}')">🔊</button><span class="sr">${r.sr}</span></div><span class="zas">❓ Зашто? ${zasto(r)}${q.v==="tacno"&&q.laz?`<br>Погрешна реченица је била: <s>${r.f}</s>`:""}</span>`;
+  o.innerHTML=h+`<div style="background:#fff;border-radius:12px;padding:8px;margin-top:8px;color:#1c6b3c">✅ Тачно је: ${obojeno(r.en)} <button class="zvuk mali" onclick="pusti('s_${SOBE[q.si].id}_${q.ri}')">🔊</button><span class="sr">${r.sr}</span></div>${q.v==="tacno"?tacnoObj(q,r):q.v==="dopuni"?dopuniObj(r,izabrano):`<div class="objasni">❓ Зашто? ${zasto(r)}${q.v==="prevod"||q.v==="slusaj"?"<br>👆 Испод сваког одговора пише шта значи.":""}</div>`}`;
   pusti("opet",()=>pusti(`s_${SOBE[q.si].id}_${q.ri}`));
-  $("dalje").style.display="flex";
+  $("dalje").style.display="inline-block";
  }}
 function sledece(){T.i++;if(T.i<T.pit.length)pitanje();else kraj();}
 function kraj(){const n=T.pit.length,p=T.poeni,pr=p/n;
