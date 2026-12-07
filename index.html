@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>There is · There are – My Home</title>
+<meta name="theme-color" content="#3d7be0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pl:#3d7be0;--tamna:#24508f;--krem:#fff8ec;--zuta:#ffd54a;--crv:#ef5b5b;--zel:#3cb371;--lj:#9b6bd6;--nar:#e8833a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Nunito,"Segoe UI",Arial,sans-serif;background:linear-gradient(#cfe3ff,#fdf3d8) fixed;color:#2d3a3a;font-weight:600;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+.sr{display:block;font-size:.78em;color:#6b5a48;font-weight:700;margin-top:2px}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--pl);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+header h1{font-size:1.15rem;margin:0;flex:1;line-height:1.1;font-weight:900}
+header h1 .sr{color:#e6efff}
+.hbtn{background:#fff3;color:#fff;border-radius:12px;padding:8px 10px;font-size:1rem;font-weight:800}
+main{max-width:780px;margin:0 auto;padding:12px 12px 40px}
+.ekran{display:none}.ekran.akt{display:block}
+.kartica{background:var(--krem);border:4px solid var(--pl);border-radius:22px;padding:14px;box-shadow:0 4px 0 #24508f33;margin-bottom:12px}
+h2{margin:4px 0 8px;color:var(--tamna);font-weight:900;line-height:1.15}
+h2 .sr{font-size:.7em}
+.meni{display:grid;gap:12px}
+.mdug{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:4px solid var(--pl);border-radius:22px;padding:14px 16px;font-size:1.3rem;font-weight:900;color:#2d3a3a;box-shadow:0 5px 0 var(--tamna);width:100%}
+.mdug:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tamna)}
+.mdug .ik{font-size:2.4rem}
+.mdug small{display:block;font-size:.85rem;color:#6b5a48;font-weight:700}
+.sobe{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.soba{background:#fff;border:4px solid var(--b,#3d7be0);border-radius:20px;padding:0;overflow:hidden;text-align:left;box-shadow:0 5px 0 #0002}
+.soba img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.soba div{padding:8px 12px;font-size:1.15rem;font-weight:900;color:#2d3a3a}
+.soba .zv{font-size:.9rem;color:#b8860b}
+.slika{display:block;width:100%;border-radius:18px;border:3px solid #e8dcc4;background:#fff}
+.tabovi{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:120px;background:#fff;border:3px solid var(--pl);border-radius:14px;padding:8px;font-size:1rem;font-weight:900;color:var(--tamna)}
+.tab.akt{background:var(--pl);color:#fff}.tab.akt .sr{color:#e6efff}
+.recenice{display:grid;gap:8px}
+.rec{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:9px 12px;border-left:8px solid #ccc;text-align:left;width:100%;font-size:1.15rem;color:#2d3a3a}
+.rec .t{flex:1;font-weight:900;line-height:1.2}
+.rec.is{border-color:var(--pl)}.rec.are{border-color:var(--zel)}.rec.isnt{border-color:var(--crv)}.rec.arent{border-color:var(--nar)}
+.rec.svira{background:#fff6cc}
+.rec .num{font-size:.85rem;color:#999;min-width:20px}
+b.is,span.is{color:var(--pl)}b.are,span.are{color:var(--zel)}b.isnt,span.isnt{color:var(--crv)}b.arent,span.arent{color:var(--nar)}
+.zvuk{background:var(--zuta);border-radius:50%;width:44px;height:44px;font-size:1.3rem;box-shadow:0 3px 0 #c9a21b;flex:none}
+.zvuk.mali{width:36px;height:36px;font-size:1rem}
+.red{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.vel{background:var(--pl);color:#fff;border-radius:16px;padding:12px 18px;font-size:1.15rem;font-weight:900;box-shadow:0 4px 0 var(--tamna)}
+.vel .sr{color:#e6efff}
+.vel.siva{background:#8aa;box-shadow:0 4px 0 #577}
+.vel.zel{background:var(--zel);box-shadow:0 4px 0 #237a4b}
+.vel:active{transform:translateY(3px)}
+/* lekcija */
+.lek p{font-size:1.1rem;line-height:1.45;margin:6px 0}
+.pr{background:#fff;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:10px}
+.pr .t{flex:1}
+.formula{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.formula div{border-radius:16px;padding:10px;color:#fff;font-weight:900;font-size:1.1rem;text-align:center;line-height:1.2}
+.formula small{display:block;font-weight:700;font-size:.85rem;opacity:.95}
+.savet{background:#fff3c4;border-radius:14px;padding:10px 12px;margin:10px 0;font-size:1.05rem;color:#6b4e00;line-height:1.4}
+table.pred{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:1.05rem}
+table.pred td{padding:7px 10px;border-bottom:1px solid #eee}
+table.pred td:first-child{font-weight:900;color:var(--tamna)}
+.lekbr{text-align:center;font-weight:900;color:var(--tamna);margin-bottom:6px}
+/* test */
+.napredak{height:14px;background:#fff;border-radius:8px;overflow:hidden;border:2px solid var(--pl);margin-bottom:8px}
+.napredak div{height:100%;background:var(--zuta);width:0;transition:width .3s}
+.info{display:flex;justify-content:space-between;font-weight:900;color:var(--tamna);margin-bottom:6px}
+.qslika{display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:16px;background:#fff;border:3px solid #e8dcc4}
+.pitanje{text-align:center;font-size:1.45rem;font-weight:900;color:var(--tamna);line-height:1.25;margin:10px 0 4px}
+.pitanje .sr{font-size:1rem}
+.uputstvo{text-align:center;background:#fff3c4;border-radius:12px;padding:6px 10px;margin:8px 0;font-size:1rem;color:#6b4e00}
+.praz{display:inline-block;min-width:90px;border-bottom:4px solid var(--tamna);color:var(--zel)}
+.izbori{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.izbori.jedan{grid-template-columns:1fr}
+.izbor{background:#fff;border:4px solid #d4e2fb;border-radius:16px;padding:12px;font-size:1.25rem;font-weight:900;color:#2d3a3a;line-height:1.2}
+.izbor.tacno{border-color:var(--zel);background:#dcf7e6}
+.izbor.netacno{border-color:var(--crv);background:#fde2e2}
+.izbor:disabled{cursor:default}
+.slozeno{min-height:58px;background:#fff;border:3px dashed var(--pl);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.plocice{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.pl{background:#fff;border:3px solid #b9cff5;border-radius:12px;padding:8px 12px;font-size:1.2rem;font-weight:900;color:#2d3a3a;box-shadow:0 3px 0 #b9cff5}
+.pl.upotr{visibility:hidden}
+.slozeno .pl{background:#e9f1ff}
+.odgovor{text-align:center;border-radius:14px;padding:10px;margin-top:10px;font-size:1.1rem;font-weight:800;display:none;line-height:1.35}
+.odgovor.da{display:block;background:#dcf7e6;color:#1c6b3c}
+.odgovor.ne{display:block;background:#fde2e2;color:#9b2222}
+.odgovor .zas{display:block;font-weight:700;color:#5a4a3a;font-size:.98rem;margin-top:4px}
+.zvezde{font-size:2.6rem;text-align:center;letter-spacing:4px}
+.ocena{font-size:4rem;font-weight:900;text-align:center;color:var(--tamna);line-height:1}
+.greske div{background:#fff;border-radius:12px;padding:8px 10px;margin:6px 0;border-left:6px solid var(--crv);line-height:1.3}
+.sveska{background:repeating-linear-gradient(#fff 0 34px,#bcd3f5 34px 35px);border-radius:14px;padding:6px 14px 6px 40px;border-left:4px solid #ef9a9a;font-family:"Comic Sans MS","Segoe Print",cursive;font-size:1.2rem;line-height:35px}
+.sveska div{min-height:35px}
+.konfete{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.konfete i{position:absolute;top:-20px;width:12px;height:16px;animation:pad 1.6s linear forwards}
+@keyframes pad{to{transform:translateY(105vh) rotate(540deg)}}
+.rezultat{font-size:.95rem;color:#6b5a48;margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <button class="hbtn" id="nazad" style="visibility:hidden" onclick="nazad()">⬅</button>
+  <h1>There is · There are<span class="sr">Има · Нема – моја кућа</span></h1>
+  <button class="hbtn" onclick="pocetna()">🏠</button>
+</header>
+<main>
+
+<!-- POČETNA -->
+<section class="ekran akt" id="e-pocetna">
+  <div class="kartica" style="text-align:center">
+    <div style="font-size:2.6rem">🏡</div>
+    <h2>What is in the room?<span class="sr">Шта има у соби?</span></h2>
+    <p style="margin:4px 0 0;font-size:1.05rem">Научи да опишеш собу са <b class="is">There is</b>, <b class="are">There are</b>, <b class="isnt">There isn't</b> и <b class="arent">There aren't</b>.</p>
+  </div>
+  <div class="meni">
+    <button class="mdug" onclick="lekcija(0)"><span class="ik">📖</span><span>Learn the rule<small>Научи правило – објашњење на српском</small></span></button>
+    <button class="mdug" onclick="idi('e-sobe')"><span class="ik">🏠</span><span>Rooms<small>6 соба · по 16 реченица · вежба и тест</small></span></button>
+    <button class="mdug" onclick="velikiTest()"><span class="ik">🏆</span><span>Big test<small>Велики тест – 30 питања из свих соба</small></span></button>
+    <button class="mdug" onclick="idi('e-domaci-izbor')"><span class="ik">📝</span><span>Homework<small>Домаћи – 10 реченица за свеску</small></span></button>
+  </div>
+</section>
+
+<!-- LEKCIJA -->
+<section class="ekran" id="e-lekcija">
+  <div class="kartica lek" id="lek-sadrzaj"></div>
+  <div class="red">
+    <button class="vel siva" onclick="lekcija(lekI-1)" id="lek-pre">⬅ Назад</button>
+    <button class="vel" onclick="lekcija(lekI+1)" id="lek-dalje">Даље ➡</button>
+  </div>
+</section>
+
+<!-- IZBOR SOBE -->
+<section class="ekran" id="e-sobe">
+  <h2>Choose a room<span class="sr">Изабери собу</span></h2>
+  <div class="sobe" id="lista-soba"></div>
+</section>
+
+<!-- SOBA -->
+<section class="ekran" id="e-soba">
+  <h2 id="soba-naslov"></h2>
+  <img class="slika" id="soba-slika" alt="">
+  <div class="tabovi">
+    <button class="tab akt" onclick="idi('e-soba')">📖 Learn<span class="sr">Учи</span></button>
+    <button class="tab" onclick="vezbaj()">✏️ Practice<span class="sr">Вежбај</span></button>
+    <button class="tab" onclick="testSobe()">⭐ Test<span class="sr">Тест 16 питања</span></button>
+  </div>
+  <div class="uputstvo">Додирни реченицу да је чујеш 🔊 · Гледај слику и тражи предмет!</div>
+  <div class="red" style="margin:0 0 10px"><button class="vel zel" onclick="sviRedom()">▶ Play all<span class="sr">Пусти све редом</span></button></div>
+  <div class="recenice" id="soba-recenice"></div>
+</section>
+
+<!-- TEST / VEŽBA -->
+<section class="ekran" id="e-test">
+  <div class="info"><span id="t-naslov"></span><span id="t-broj"></span></div>
+  <div class="napredak"><div id="t-traka"></div></div>
+  <div class="kartica" id="t-kartica"></div>
+</section>
+
+<!-- REZULTAT -->
+<section class="ekran" id="e-rez">
+  <div class="kartica" style="text-align:center" id="rez-sadrzaj"></div>
+</section>
+
+<!-- DOMAĆI -->
+<section class="ekran" id="e-domaci-izbor">
+  <h2>Homework<span class="sr">Домаћи: изабери једну собу и опиши је у 10 реченица</span></h2>
+  <div class="savet">✍️ Изабери собу, погледај слику и препиши 10 реченица у свеску. Боље: покушај прво сам/сама, па провери овде!</div>
+  <div class="sobe" id="lista-domaci"></div>
+</section>
+<section class="ekran" id="e-domaci">
+  <h2 id="dom-naslov"></h2>
+  <img class="slika" id="dom-slika" alt="">
+  <div class="kartica" style="margin-top:10px">
+    <div class="sveska" id="dom-sveska"></div>
+    <div class="red"><button class="vel" onclick="domaci(domSoba,true)">🔀 Друге реченице</button><button class="vel zel" onclick="domPusti()">▶ Чуј</button></div>
+  </div>
+</section>
+
+</main>
+<div class="konfete" id="konfete"></div>
+<script src="sobe.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ist=[];let tren="e-pocetna";
+function idi(id,bez){if(!bez&&tren!==id)ist.push(tren);document.querySelectorAll(".ekran").forEach(e=>e.classList.toggle("akt",e.id===id));tren=id;$("nazad").style.visibility=ist.length?"visible":"hidden";scrollTo(0,0);stani();}
+function nazad(){if(ist.length){const p=ist.pop();idi(p,true);}}
+function pocetna(){ist.length=0;idi("e-pocetna",true);}
+const mesaj=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---- zvuk ---- */
+let zv=new Audio(),red_=[];
+function stani(){red_=[];zv.pause();document.querySelectorAll(".svira").forEach(e=>e.classList.remove("svira"));}
+function pusti(f,kraj){zv.pause();zv=new Audio("audio/"+f+".mp3");zv.onended=kraj||null;zv.onerror=()=>{if(kraj)kraj();};zv.play().catch(()=>{if(kraj)kraj();});}
+
+/* ---- pomoćne za rečenice ---- */
+const PRE={is:"There is",are:"There are",isnt:"There isn't",arent:"There aren't"};
+function tip(en){if(en.startsWith("There isn't"))return"isnt";if(en.startsWith("There aren't"))return"arent";if(en.startsWith("There are"))return"are";return"is";}
+function ostatak(en){return en.slice(PRE[tip(en)].length+1);}
+function obojeno(en){const t=tip(en);return `<b class="${t}">${PRE[t]}</b> `+ostatak(en);}
+function prviImenica(en){return ostatak(en).replace(/\.$/,"").split(/ (on|in|under|next|above|with|of)\b/)[0];}
+function zasto(r){const t=tip(r.en),n=prviImenica(r.en);
+ if(t==="is")return r.u?`„${n}“ се не броји (не кажемо 1, 2, 3 воде/сапуна) → увек <b class="is">There is</b>.`:`„${n}“ – то је ЈЕДНА ствар (a/an) → <b class="is">There is</b>.`;
+ if(t==="are")return `„${n}“ – има ИХ ВИШЕ (множина) → <b class="are">There are</b>.`;
+ if(t==="isnt")return `На слици НЕМА – „${n}“ (једна ствар) → <b class="isnt">There isn't</b> a…`;
+ return `На слици НЕМА – „${n}“ (множина) → <b class="arent">There aren't</b> any…`;}
+
+/* ---- LEKCIJA ---- */
+const LEK=[
+`<h2>What does „There is“ mean? 🤔<span class="sr">Шта значи „There is“?</span></h2>
+<p>Када на српском кажемо <b>„Има кревет у соби.“</b> – ми кажемо да нешто <b>ПОСТОЈИ</b> негде.</p>
+<p>На енглеском реченица мора да почне „неким“, па Енглези кажу:</p>
+<div class="pr"><span class="t"><b class="is">There is</b> a bed.</span><button class="zvuk mali" onclick="pusti('s_decak_0')">🔊</button></div>
+<p>📌 Овде <b>there</b> НЕ значи „тамо“! <b>There is</b> = <b>„има“ / „постоји“ / „налази се“</b>.</p>
+<div class="savet">💡 Кад описујеш собу, свака реченица почиње са <b>There is / There are / There isn't / There aren't</b> – то је као да показујеш прстом: „Ево, има…“</div>`,
+`<h2>IS – for one ☝️<span class="sr">IS кад је једна ствар</span></h2>
+<p>Ако је ствар <b>ЈЕДНА</b>, кажемо <b class="is">There is</b> + <b>a</b> (или <b>an</b>) + реч:</p>
+<div class="pr"><span class="t"><b class="is">There is</b> a clock on the wall.<span class="sr">На зиду је сат.</span></span><button class="zvuk mali" onclick="pusti('s_decak_7')">🔊</button></div>
+<div class="pr"><span class="t"><b class="is">There is</b> a ball on the rug.<span class="sr">На тепиху је лопта.</span></span><button class="zvuk mali" onclick="pusti('s_decak_11')">🔊</button></div>
+<div class="pr"><span class="t"><b class="is">There is</b> an armchair.<span class="sr">Има фотеља.</span></span></div>
+<div class="savet">💡 <b>a</b> = један/једна. Пред речи која почиње самогласником (a, e, i, o, u) пишемо <b>an</b>: <i>an armchair, an apple</i>.<br>💧 Ствари које не бројимо (вода, сапун) иду исто са <b>is</b>, али без <b>a</b>: <i>There is water in the bath.</i></div>
+<div class="savet" style="background:#e6efff;color:#24508f">✏️ Скраћено: <b>There is = There's</b> &nbsp; <i>There's a bed.</i></div>`,
+`<h2>ARE – for many ✌️<span class="sr">ARE кад их има више</span></h2>
+<p>Ако ствари има <b>ВИШЕ</b> (2, 3, много), кажемо <b class="are">There are</b>, а реч добија <b>-s</b> на крају:</p>
+<div class="pr"><span class="t"><b class="are">There are</b> two toy cars on the floor.<span class="sr">На поду су два аутића.</span></span><button class="zvuk mali" onclick="pusti('s_decak_12')">🔊</button></div>
+<div class="pr"><span class="t"><b class="are">There are</b> three books on the desk.<span class="sr">На столу су три књиге.</span></span><button class="zvuk mali" onclick="pusti('s_decak_5')">🔊</button></div>
+<div class="pr"><span class="t"><b class="are">There are</b> some apples in the bowl.<span class="sr">У чинији има јабука.</span></span><button class="zvuk mali" onclick="pusti('s_kuhinja_12')">🔊</button></div>
+<div class="formula"><div style="background:var(--pl)">a book<small>1 књига → IS</small></div><div style="background:var(--zel)">two book<u>s</u><small>2 књиге → ARE</small></div></div>
+<div class="savet">💡 Трик: погледај реч <b>ПОСЛЕ</b> There. Једна ствар → <b class="is">is</b>. Више ствари (-s, two, three, some, lots of) → <b class="are">are</b>.</div>`,
+`<h2>isn't / aren't ❌<span class="sr">Кад нечега НЕМА</span></h2>
+<p>Ако нечега <b>нема</b> у соби, додамо <b>not</b> (кратко <b>n't</b>):</p>
+<div class="formula"><div style="background:var(--crv)">There isn't a…<small>= is not · за ЈЕДНУ ствар</small></div><div style="background:var(--nar)">There aren't any…<small>= are not · за ВИШЕ ствари</small></div></div>
+<div class="pr"><span class="t"><b class="isnt">There isn't</b> a TV.<span class="sr">Нема телевизора.</span></span><button class="zvuk mali" onclick="pusti('s_decak_13')">🔊</button></div>
+<div class="pr"><span class="t"><b class="arent">There aren't</b> any dolls.<span class="sr">Нема лутака.</span></span><button class="zvuk mali" onclick="pusti('s_decak_15')">🔊</button></div>
+<div class="savet">💡 Код <b class="isnt">isn't</b> стоји <b>a</b> (a TV, a plant).<br>💡 Код <b class="arent">aren't</b> стоји <b>any</b> (any dolls, any toys) = „ниједан/никакви“.</div>`,
+`<h2>Questions ❓<span class="sr">Како питамо</span></h2>
+<p>За питање само заменимо места: <b>There is → Is there…?</b></p>
+<div class="pr"><span class="t">Is there a bed? – Yes, there is.<span class="sr">Има ли кревет? – Да, има.</span></span><button class="zvuk mali" onclick="pusti('q_is')">🔊</button></div>
+<div class="pr"><span class="t">Is there a TV? – No, there isn't.<span class="sr">Има ли телевизор? – Не, нема.</span></span><button class="zvuk mali" onclick="pusti('q_isnt')">🔊</button></div>
+<div class="pr"><span class="t">Are there any toys? – Yes, there are.<span class="sr">Има ли играчака? – Да, има.</span></span><button class="zvuk mali" onclick="pusti('q_are')">🔊</button></div>
+<div class="pr"><span class="t">Are there any dolls? – No, there aren't.<span class="sr">Има ли лутака? – Не, нема.</span></span><button class="zvuk mali" onclick="pusti('q_arent')">🔊</button></div>`,
+`<h2>Where is it? 📍<span class="sr">Мале речи за место</span></h2>
+<p>Да кажемо <b>где</b> је нешто, користимо ове речи:</p>
+<table class="pred">
+<tr><td>on</td><td>на</td><td>on the bed – на кревету</td></tr>
+<tr><td>in</td><td>у</td><td>in the bath – у кади</td></tr>
+<tr><td>under</td><td>испод</td><td>under the table – испод стола</td></tr>
+<tr><td>next to</td><td>поред</td><td>next to the sofa – поред софе</td></tr>
+<tr><td>above</td><td>изнад</td><td>above the bed – изнад кревета</td></tr>
+<tr><td>in front of</td><td>испред</td><td>in front of the bed – испред кревета</td></tr>
+<tr><td>in the middle of</td><td>на средини</td><td>in the middle of the room</td></tr>
+</table>
+<div class="pr"><span class="t"><b class="is">There is</b> a rug under the table.<span class="sr">Испод стола је тепих.</span></span><button class="zvuk mali" onclick="pusti('s_dnevna_13')">🔊</button></div>`,
+`<h2>Remember! ⭐<span class="sr">Цело правило на једном месту</span></h2>
+<div class="formula">
+<div style="background:var(--pl)">There is a…<small>ИМА једна ствар</small></div>
+<div style="background:var(--zel)">There are two / some…<small>ИМА више ствари</small></div>
+<div style="background:var(--crv)">There isn't a…<small>НЕМА (једна ствар)</small></div>
+<div style="background:var(--nar)">There aren't any…<small>НЕМА (више ствари)</small></div></div>
+<div class="savet">✅ Сада изабери собу, слушај 16 реченица, вежбај и уради тест!<br>📝 За домаћи изабери једну собу и напиши 10 реченица.</div>
+<div class="red"><button class="vel" onclick="idi('e-sobe')">🏠 Изабери собу</button></div>`];
+let lekI=0;
+function lekcija(i){if(i<0)i=0;if(i>=LEK.length)i=LEK.length-1;lekI=i;if(tren!=="e-lekcija")idi("e-lekcija");else{stani();scrollTo(0,0);}
+ $("lek-sadrzaj").innerHTML=`<div class="lekbr">${i+1} / ${LEK.length}</div>`+LEK[i];
+ $("lek-pre").style.visibility=i?"visible":"hidden";$("lek-dalje").style.visibility=i<LEK.length-1?"visible":"hidden";}
+
+/* ---- SOBE ---- */
+function rezSobe(id){const r=JSON.parse(localStorage.getItem("ti_rez")||"{}")[id];return r?"⭐".repeat(r)+" ("+r+")":"";}
+function crtajSobe(){
+ $("lista-soba").innerHTML=SOBE.map((s,i)=>`<button class="soba" style="--b:${s.boja}" onclick="otvoriSobu(${i})"><img src="slike/${s.id}.jpg" alt=""><div>${s.ik} ${s.en}<span class="sr">${s.sr}</span><span class="zv">${rezSobe(s.id)}</span></div></button>`).join("");
+ $("lista-domaci").innerHTML=SOBE.map((s,i)=>`<button class="soba" style="--b:${s.boja}" onclick="domaci(${i})"><img src="slike/${s.id}.jpg" alt=""><div>${s.ik} ${s.en}<span class="sr">${s.sr}</span></div></button>`).join("");}
+let sI=0;
+function otvoriSobu(i){sI=i;const s=SOBE[i];idi("e-soba");
+ $("soba-naslov").innerHTML=`${s.ik} ${s.en}<span class="sr">${s.sr}</span>`;$("soba-slika").src=`slike/${s.id}.jpg`;
+ $("soba-recenice").innerHTML=s.r.map((r,j)=>`<button class="rec ${tip(r.en)}" id="rr${j}" onclick="pustiRec(${j})"><span class="num">${j+1}</span><span class="t">${obojeno(r.en)}<span class="sr">${r.sr}</span></span><span class="zvuk mali">🔊</span></button>`).join("");}
+function pustiRec(j,kraj){document.querySelectorAll(".rec.svira").forEach(e=>e.classList.remove("svira"));const b=$("rr"+j);if(b){b.classList.add("svira");b.scrollIntoView({block:"nearest",behavior:"smooth"});}
+ pusti(`s_${SOBE[sI].id}_${j}`,()=>{b&&b.classList.remove("svira");kraj&&kraj();});}
+function sviRedom(){stani();let j=0;const dalje=()=>{if(tren!=="e-soba"||j>=SOBE[sI].r.length)return;const k=j++;pustiRec(k,()=>setTimeout(dalje,500));};dalje();}
+
+/* ---- TEST ---- */
+// vrste: dopuni, tacno, slozi, prevod, slusaj
+let T=null;
+function napraviPitanja(lista,vrste){return lista.map(([si,ri],k)=>({si,ri,v:vrste[k%vrste.length]}));}
+function testSobe(){const p=mesaj(SOBE[sI].r.map((_,j)=>[sI,j]));start(`⭐ ${SOBE[sI].en}`,napraviPitanja(p,mesaj(["dopuni","tacno","slozi","prevod","slusaj","dopuni","tacno","slozi"])),true,SOBE[sI].id);}
+function vezbaj(){const p=mesaj(SOBE[sI].r.map((_,j)=>[sI,j]));start(`✏️ ${SOBE[sI].en}`,napraviPitanja(p,mesaj(["dopuni","tacno","dopuni","slozi"])),false,null);}
+function velikiTest(){let sve=[];SOBE.forEach((s,i)=>s.r.forEach((_,j)=>sve.push([i,j])));sve=mesaj(sve).slice(0,30);
+ start("🏆 Big test",napraviPitanja(sve,mesaj(["dopuni","tacno","slozi","prevod","slusaj","dopuni"])),true,"veliki");}
+function start(naslov,pit,ocena,kljuc){T={naslov,pit,i:0,poeni:0,greske:[],ocena,kljuc,prvi:true};idi("e-test");$("t-naslov").textContent=naslov;pitanje();}
+function pitanje(){const q=T.pit[T.i],s=SOBE[q.si],r=s.r[q.ri],t=tip(r.en);T.prvi=true;
+ $("t-broj").textContent=`${T.i+1} / ${T.pit.length}`;$("t-traka").style.width=(T.i/T.pit.length*100)+"%";
+ const sl=`<img class="qslika" src="slike/${s.id}.jpg" alt="">`;let h="";
+ if(q.v==="dopuni"){
+  h=sl+`<div class="uputstvo">Погледај слику и допуни реченицу</div><div class="pitanje">There <span class="praz" id="praz">____</span> ${ostatak(r.en)}<span class="sr">${r.sr}</span></div>
+  <div class="izbori">${[["is","is"],["are","are"],["isn't","isnt"],["aren't","arent"]].map(([o,k])=>`<button class="izbor" onclick="odg(this,${k===t},this.textContent)">${o}</button>`).join("")}</div>`;
+ }else if(q.v==="tacno"){
+  q.laz=q.laz??Math.random()<.5;const rec=q.laz?r.f:r.en;q.tekst=rec;
+  h=sl+`<div class="uputstvo">Да ли је ово ТАЧНО за слику? 🔊</div><div class="pitanje">${rec} <button class="zvuk mali" onclick="pusti('${q.laz?"f":"s"}_${s.id}_${q.ri}')">🔊</button></div>
+  <div class="izbori"><button class="izbor" onclick="odg(this,${!q.laz})">✅ True<span class="sr">Тачно</span></button><button class="izbor" onclick="odg(this,${q.laz})">❌ False<span class="sr">Нетачно</span></button></div>`;
+  setTimeout(()=>pusti(`${q.laz?"f":"s"}_${s.id}_${q.ri}`),300);
+ }else if(q.v==="slozi"){
+  q.reci=q.reci||mesaj(r.en.split(" "));q.sl=[];
+  h=sl+`<div class="uputstvo">Сложи реченицу редом (додирни речи) 🧩</div><div class="pitanje" style="font-size:1.1rem"><span class="sr" style="font-size:1.1rem">${r.sr}</span></div>
+  <div class="slozeno" id="slozeno"></div><div class="plocice" id="plocice">${q.reci.map((w,k)=>`<button class="pl" id="pl${k}" onclick="uzmi(${k})">${w}</button>`).join("")}</div>
+  <div class="red"><button class="vel siva" onclick="vratiSve()">↺ Испочетка</button></div>`;
+ }else if(q.v==="prevod"){
+  const druge=mesaj(s.r.filter((_,j)=>j!==q.ri)).slice(0,1).map(x=>x.en);
+  const krivaForma=(t==="is"?"There are ":t==="are"?"There is ":t==="isnt"?"There aren't ":"There isn't ")+ostatak(r.en);
+  q.opc=q.opc||mesaj([[r.en,1],[krivaForma,0],[r.f,0],...druge.map(d=>[d,0])]);
+  h=`<div class="uputstvo">Који је превод тачан? 🇷🇸 → 🇬🇧</div><div class="pitanje">${r.sr}</div><div class="izbori jedan">${q.opc.map(([o,ok])=>`<button class="izbor" onclick="odg(this,${!!ok})">${o}</button>`).join("")}</div>`;
+ }else{ // slusaj
+  q.opc=q.opc||mesaj([r.en,r.f,...mesaj(s.r.filter((_,j)=>j!==q.ri)).slice(0,1).map(x=>x.en)]);
+  h=sl+`<div class="uputstvo">Слушај и изабери реченицу коју чујеш 👂</div><div class="red" style="margin:0"><button class="zvuk" style="width:64px;height:64px;font-size:2rem" onclick="pusti('s_${s.id}_${q.ri}')">🔊</button></div>
+  <div class="izbori jedan">${q.opc.map(o=>`<button class="izbor" onclick="odg(this,${o===r.en})">${o}</button>`).join("")}</div>`;
+  setTimeout(()=>pusti(`s_${s.id}_${q.ri}`),300);
+ }
+ $("t-kartica").innerHTML=h+`<div class="odgovor" id="odg"></div><div class="red" id="dalje" style="display:none"><button class="vel" onclick="sledece()">Даље ➡</button></div>`;}
+function uzmi(k){const q=T.pit[T.i];q.sl.push(k);$("pl"+k).classList.add("upotr");crtajSlozeno();
+ if(q.sl.length===q.reci.length){const s=q.sl.map(x=>q.reci[x]).join(" ");odg(null,s===SOBE[q.si].r[q.ri].en);}}
+function vrati(n){const q=T.pit[T.i];if($("dalje").style.display!=="none")return;const k=q.sl.splice(n,1)[0];$("pl"+k).classList.remove("upotr");crtajSlozeno();}
+function vratiSve(){const q=T.pit[T.i];if($("dalje").style.display!=="none")return;q.sl=[];document.querySelectorAll(".pl.upotr").forEach(e=>e.classList.remove("upotr"));crtajSlozeno();}
+function crtajSlozeno(){const q=T.pit[T.i];$("slozeno").innerHTML=q.sl.map((k,n)=>`<button class="pl" onclick="vrati(${n})">${q.reci[k]}</button>`).join("");}
+function konfete(){const k=$("konfete");k.innerHTML="";const b=["#ffd54a","#3d7be0","#ef5b5b","#3cb371","#9b6bd6"];for(let i=0;i<40;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=b[i%5];e.style.animationDelay=Math.random()*.6+"s";k.appendChild(e);}setTimeout(()=>k.innerHTML="",2600);}
+function odg(btn,ok,izabrano){const q=T.pit[T.i],r=SOBE[q.si].r[q.ri],o=$("odg");
+ if(btn&&btn.disabled)return;
+ if(ok){
+  if(btn)btn.classList.add("tacno");
+  document.querySelectorAll(".izbor").forEach(b=>b.disabled=true);
+  if(T.prvi)T.poeni++;
+  if(q.v==="dopuni"){$("praz").textContent=izabrano;}
+  o.className="odgovor da";o.innerHTML=`🎉 Bravo! ${obojeno(r.en)}<span class="zas">${r.sr}<br>${zasto(r)}</span>`;
+  pusti("bravo"+(1+Math.random()*5|0),()=>{if(q.v!=="slusaj")pusti(`s_${SOBE[q.si].id}_${q.ri}`);});
+  if(T.prvi)konfete();$("dalje").style.display="flex";
+ }else{
+  if(T.prvi)T.greske.push(r);T.prvi=false;
+  if(btn)btn.classList.add("netacno");
+  const t=tip(r.en),FORMA={is:"is",are:"are",isnt:"isn't",arent:"aren't"};
+  // oboji tačan odgovor zeleno i zaključaj
+  document.querySelectorAll(".izbor").forEach(b=>{b.disabled=true;const x=b.textContent.trim();
+   if((q.v==="dopuni"&&x===FORMA[t])||((q.v==="prevod"||q.v==="slusaj")&&x===r.en))b.classList.add("tacno");});
+  let h="🙈 Ништа зато, учимо! ";
+  if(q.v==="dopuni"){$("praz").textContent=FORMA[t];
+   h+=`Изабрао/ла си „<b>${izabrano}</b>“, а тачно је „<b class="${t}">${FORMA[t]}</b>“.`;}
+  else if(q.v==="tacno"){
+   if(q.laz){h+=`Ова реченица је <b>НЕТАЧНА</b> ❌ – погледај слику!`;document.querySelectorAll(".izbor")[1].classList.add("tacno");}
+   else{h+=`Ова реченица је <b>ТАЧНА</b> ✅ – погледај слику, то стварно постоји!`;document.querySelectorAll(".izbor")[0].classList.add("tacno");}}
+  else if(q.v==="slozi"){h+=`Ред речи није добар.`;document.querySelectorAll("#plocice .pl").forEach(e=>e.disabled=true);}
+  else if(q.v==="prevod")h+=`То није добар превод.`;
+  else h+=`Чуо/ла си другу реченицу.`;
+  o.className="odgovor ne";
+  o.innerHTML=h+`<div style="background:#fff;border-radius:12px;padding:8px;margin-top:8px;color:#1c6b3c">✅ Тачно је: ${obojeno(r.en)} <button class="zvuk mali" onclick="pusti('s_${SOBE[q.si].id}_${q.ri}')">🔊</button><span class="sr">${r.sr}</span></div><span class="zas">❓ Зашто? ${zasto(r)}${q.v==="tacno"&&q.laz?`<br>Погрешна реченица је била: <s>${r.f}</s>`:""}</span>`;
+  pusti("opet",()=>pusti(`s_${SOBE[q.si].id}_${q.ri}`));
+  $("dalje").style.display="flex";
+ }}
+function sledece(){T.i++;if(T.i<T.pit.length)pitanje();else kraj();}
+function kraj(){const n=T.pit.length,p=T.poeni,pr=p/n;
+ const oc=pr>=.9?5:pr>=.75?4:pr>=.6?3:pr>=.45?2:1;
+ if(T.ocena&&T.kljuc){const R=JSON.parse(localStorage.getItem("ti_rez")||"{}");R[T.kljuc]=Math.max(R[T.kljuc]||0,oc);localStorage.setItem("ti_rez",JSON.stringify(R));crtajSobe();}
+ idi("e-rez",true);
+ $("rez-sadrzaj").innerHTML=`<h2>${T.naslov}</h2><div class="zvezde">${"⭐".repeat(oc)}${"☆".repeat(5-oc)}</div>
+ ${T.ocena?`<div class="ocena">${oc}</div><div class="rezultat">оцена</div>`:""}
+ <p style="font-size:1.3rem;font-weight:900">${p} / ${n} из првог пута</p>
+ ${T.greske.length?`<div class="greske" style="text-align:left"><b>Понови ове реченице:</b>${T.greske.map(r=>`<div>${obojeno(r.en)}<span class="sr">${r.sr}</span></div>`).join("")}</div>`:`<p style="font-size:1.2rem">Све тачно! Свака част! 🏆</p>`}
+ <div class="red"><button class="vel" onclick="ponovi()">🔁 Поново</button><button class="vel siva" onclick="nazad()">⬅ Назад</button></div>`;
+ if(oc>=4)konfete();pusti("kraj");}
+function ponovi(){const st=T;start(st.naslov,mesaj(st.pit.map(q=>({si:q.si,ri:q.ri,v:q.v}))),st.ocena,st.kljuc);}
+
+/* ---- DOMAĆI ---- */
+let domSoba=0,domRec=[];
+function domaci(i,novo){domSoba=i;const s=SOBE[i];if(!novo)idi("e-domaci");
+ const poz=s.r.filter(r=>/^There (is|are) /.test(r.en)),neg=s.r.filter(r=>!/^There (is|are) /.test(r.en));
+ const izP=mesaj(poz).slice(0,8),izN=mesaj(neg).slice(0,2);
+ domRec=s.r.filter(r=>izP.includes(r)||izN.includes(r));
+ $("dom-naslov").innerHTML=`${s.ik} ${s.en}<span class="sr">${s.sr} – 10 реченица</span>`;$("dom-slika").src=`slike/${s.id}.jpg`;
+ $("dom-sveska").innerHTML=`<div style="text-align:center;font-weight:900">${s.en}</div>`+domRec.map((r,k)=>`<div>${k+1}. ${r.en}</div>`).join("");}
+function domPusti(){stani();const s=SOBE[domSoba];let k=0;const d=()=>{if(tren!=="e-domaci"||k>=domRec.length)return;const j=s.r.indexOf(domRec[k++]);pusti(`s_${s.id}_${j}`,()=>setTimeout(d,600));};d();}
+
+crtajSobe();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
